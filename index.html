@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081017">
+  <meta name="description" content="Build a network, bring a service online, and diagnose the first outage in a playable 3D office.">
+  <title>NetWorkYa — Opening Day</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 23V8l16 15V8M8 8h6m4 15h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>NetWork<span>Ya</span></strong><small>Infrastructure simulator</small></div></div>
+      <div class="top-status"><span class="status-light"></span> Northstar Studio <span class="top-divider">/</span> IT operations</div>
+      <div class="top-actions"><button class="icon-button" id="help" type="button">Field guide</button><button class="icon-button" id="reset" type="button">Restart</button></div>
+    </header>
+    <main class="dashboard">
+      <aside class="mission panel" aria-labelledby="mission-title">
+        <div class="panel-heading"><span class="eyebrow">Mission brief</span><span class="pill" id="phase" data-tone="warn">Build</span></div>
+        <div class="mission-copy"><h1 id="mission-title">Opening<br class="wide-only"> Day</h1><p id="mission-description">The team arrives this morning. Wire the office, publish the staff portal, and bring the new internet line online.</p></div>
+        <div class="progress"><div class="progress-label"><span>Mission progress</span><strong id="progress-label">0 / 0</strong></div><progress id="progress" value="0" max="1" aria-label="Mission progress"></progress></div>
+        <ol class="objectives" id="objectives"></ol>
+        <div class="mission-action" id="mission-action"></div>
+      </aside>
+      <section class="workspace panel" aria-label="Office network">
+        <div class="panel-heading"><div><span class="eyebrow">3D workspace</span><h2>Network room</h2></div><div class="view-tabs" aria-label="Camera view"><button type="button" data-view="overview" aria-pressed="true">Office</button><button type="button" data-view="rack" aria-pressed="false">Rack</button></div></div>
+        <div class="viewport" id="viewport"><canvas id="scene" aria-label="3D view of the Northstar office network"></canvas><div class="viewport-overlay" id="scene-ports"></div><span class="viewport-label" id="viewport-label">Northstar · Floor 01</span><div class="view-hud"><span class="status-light"></span><span id="scene-status">Live simulation</span></div></div>
+        <div class="interaction-bar"><div><span class="eyebrow">Patch panel</span><p id="cable-feedback" role="status">Select two free ports to connect them.</p></div><button class="icon-button" id="unplug" type="button" disabled>Unplug</button></div>
+        <div class="rack-ports" id="port-controls" aria-label="Ethernet patch controls"></div>
+      </section>
+      <aside class="inspector panel" aria-label="Network console">
+        <div class="panel-heading"><div><span class="eyebrow">Network console</span><h2>Commissioning</h2></div><span class="pill" data-tone="good" id="console-state">Local</span></div>
+        <div class="inspector-body">
+          <section aria-labelledby="config-title"><h3 id="config-title">Service configuration</h3><form class="config-form" id="services"></form><p id="config-feedback" class="muted" role="status" hidden></p></section>
+          <section aria-labelledby="test-title"><h3 id="test-title">Desk PC · Browser</h3><div class="test-actions" id="tests"></div><div id="browser-result" aria-live="polite"></div></section>
+          <section aria-labelledby="trace-title"><h3 id="trace-title">Request trace</h3><p id="trace-summary" class="muted" role="status">Run a browser request to see how it travels through your network.</p><ol class="trace" id="trace"></ol></section>
+        </div>
+      </aside>
+    </main>
+    <footer class="statusbar"><span><span class="status-light"></span> Northstar Studio</span><span id="link-status">0 links</span><span id="save-status">Local save</span></footer>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"><div class="dialog-content"><h2 id="modal-title"></h2><div id="modal-body"></div><div class="dialog-actions" id="modal-actions"></div></div></dialog>
+</body>
+</html>
